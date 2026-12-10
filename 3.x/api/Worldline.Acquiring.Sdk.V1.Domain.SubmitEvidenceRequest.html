@@ -198,11 +198,14 @@ False by default.</p>
   </table>
   <a id="Worldline_Acquiring_Sdk_V1_Domain_SubmitEvidenceRequest_PartialAmount_" data-uid="Worldline.Acquiring.Sdk.V1.Domain.SubmitEvidenceRequest.PartialAmount*"></a>
   <h4 id="Worldline_Acquiring_Sdk_V1_Domain_SubmitEvidenceRequest_PartialAmount" data-uid="Worldline.Acquiring.Sdk.V1.Domain.SubmitEvidenceRequest.PartialAmount">PartialAmount</h4>
-  <div class="markdown level1 summary"><p>Optional: Challenge only a partial amount of the dispute. By providing this value, you accept
-automatic liability for the remaining disputed amount.</p>
+  <div class="markdown level1 summary"><p>Optional: Challenge only a partial amount of the dispute. By providing this value, you instruct the acquirer to continue the
+dispute only in respect of the partial amount and accept liability for the remaining disputed amount. The final decision
+rests with the acquirer, who will, however, generally comply with such instructions.</p>
 <p></p>
 Rules:
-<ul><li>Must be greater than 0</li><li>Must not exceed <code>originalDisputeAmount</code></li><li>All submitted evidence will be applied only to defending this partial amount</li></ul>
+<ul><li>Must be greater than 0</li><li>Must not exceed <code>originalDisputeAmount</code></li><li>All submitted evidence will be applied only to defending this partial amount</li><li>Can be provided in a different currency than the <code>originalDisputeAmount</code> if needed. We will convert it to the dispute currency.
+Note that exchange rate differences may apply and we advise you to always use the same currency as the <code>originalDisputeAmount</code>
+to avoid unexpected discrepancies.</li></ul>
 <p></p>
 Example: If dispute is EUR 100 and <code>partialAmount</code> is EUR 30, you're defending EUR 30 and accepting
 liability for EUR 70.

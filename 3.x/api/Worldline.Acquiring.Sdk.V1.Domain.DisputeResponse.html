@@ -139,10 +139,9 @@ that we use across all schemes. This allows you to easily filter disputes based 
 <code>unifiedCategory</code> is a high level category of the dispute reason, that we use to group similar
 <code>unifiedReason</code> values together.
 <p></p>
-The <code>disputeStatus</code> field represents the current status of the dispute. The possible values
-for this field are specific to each card scheme, but we also provide a <code>disputeStatusCategory</code>
-field that groups the different <code>disputeStatus</code> values into a few high level categories that
-are consistent across all schemes. This allows you to easily filter disputes based on the
+The <code>disputeStatus</code> field represents the current status of the dispute. We also provide a
+<code>disputeStatusCategory</code> field that groups the different <code>disputeStatus</code> values into a few high
+level categories. This allows you to easily filter disputes based on the
 <code>disputeStatusCategory</code>, while still having the <code>disputeStatus</code> available for reference.
 <p></p>
 The <code>disputeStage</code> field represents the current stage of the dispute in the dispute lifecycle.
@@ -150,12 +149,13 @@ The possible values for this field represent the different stages that a dispute
 its lifecycle, such as "DISPUTE", "PRE_ARBITRATION", "ARBITRATION", etc.
 <p></p>
 The <code>originalDisputeAmount</code> object represents the original amount of the dispute when it was first
-created. This amount can change during the lifecycle of the dispute, for example if the cardholder
-disputes only part of the original transaction amount, or if there are fees applied to the dispute.
-The <code>merchantBalanceAmount</code> field represents the current amount that's charged to or credited
-back to the merchant for this dispute. This amount can be different from the <code>originalDisputeAmount</code>
-due to partial disputes, fees, or if the dispute was challenged by the merchant and is currently
-being reviewed by the card scheme.
+created. This amount doesn't change during the lifecycle of the dispute, also not when only part of it is defended.
+The <code>merchantBalanceAmount</code> object shows the net amount debited from or credited to the
+merchant for this dispute so far, with <code>debitCreditIndicator</code> giving the direction. Debits
+and credits are handled separately from the dispute flow: they can happen at any point in
+the lifecycle, more than once, for part of the amount, or not at all. Changes can take up to
+24 hours to appear. Don't use this amount to work out the dispute's status or outcome; use
+<code>disputeStatus</code> and <code>disputeStatusCategory</code> for that.
 <p></p>
 The <code>disputeReferences</code> object contains a set of references related to the dispute, such as the
 acquirer dispute reference and the scheme dispute reference. These references can be used when
@@ -163,7 +163,7 @@ communicating with the acquirer or the card scheme about the dispute.
 <p></p>
 The <code>DisputeDateTimeData</code> object contains a set of date time fields related to the
 dispute, such as the opened date, response due date, closed date, etc. These fields can provide more
-context on the timeline of the dispute. When the <code>disputeStatus</code> is "EVIDENCE_REQUESTED", the
+context on the timeline of the dispute. When the <code>disputeStatus</code> is "EVIDENCE_REQUEST", the
 <code>responseDueDate</code> field indicates the deadline to respond to the dispute.
 <p></p>
 The <code>originalTransactionData</code> object contains data related to the original transaction that led to the
@@ -179,7 +179,7 @@ Optionally the full history of entries for the dispute is included by setting th
 parameter to <code>true</code> when retrieving the dispute details. Each entry in the history represents a step
 in the lifecycle of the dispute, such as when the dispute was opened, when evidence was requested by the
 acquirer, when evidence was provided by the merchant, when a credit adjustment was made by the acquirer,
-etc. The history is ordered from the oldest entry to the most recent one.
+etc. The entries are sorted on <code>entryDateTime</code>, newest first.
 </div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>

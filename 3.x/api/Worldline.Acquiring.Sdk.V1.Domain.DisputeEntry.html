@@ -254,11 +254,11 @@ Possible values are:
 <p></p>
 Possible values are:
 <ul><li>For DISPUTE entry Category:
-    <ul><li><code>Iss-Dsp</code> (Issuer dispute (full/partial))</li><li><code>Iss-DspRev</code> (Issuer reversed dispute)</li><li><code>Iss-ArbDsp</code> (Issuer Arbitration dispute (full/partial))</li><li><code>Iss-PArb</code> (Issuer Pre-Arbitration (full/partial))</li><li><code>Iss-PComp</code> (Issuer Pre-Compliance)</li><li><code>Iss-Arb</code> (Issuer Arbitration)</li><li>'Iss-Comp' (Issuer Compliance)</li><li><code>Acq-PArb</code> (Acquirer Pre-Arbitration (full/partial))</li><li><code>Acq-PComp</code> (Acquirer Pre-Compliance)</li><li><code>Acq-Arb</code> (Acquirer Arbitration)</li><li><code>Acq-Comp</code> (Acquirer Compliance)</li><li><code>Acq-DspDecline</code> (Acquirer Declines Dispute (full/partial))</li><li><code>Acq-ArbDspDecline</code> (Acquirer Declines Arbitration Dispute (full/partial))</li><li><code>Acq-PArbDecline</code> (Acquirer Declines Pre-Arbitration (full/partial))</li><li><code>Acq-PCompDecline</code> (Acquirer Declines Pre-Compliance (full/partial))</li><li><code>Iss-PArbDecline</code> (Issuer Declines Pre-Arbitration (full/partial))</li><li><code>Iss-PCompDecline</code> (Issuer Declines Pre-Compliance (full/partial))</li><li><code>Acq-MchLost</code> (Dispute case is lost, Liability on Acquirer)</li><li><code>Acq-MchWon</code> (Dispute case is won, Liability on Issuer)</li></ul>
+    <ul><li><code>Iss-Dsp</code> (Issuer dispute (full/partial))</li><li><code>Iss-DspRev</code> (Issuer reversed dispute)</li><li><code>Iss-ArbDsp</code> (Issuer Arbitration dispute (full/partial))</li><li><code>Iss-PArb</code> (Issuer Pre-Arbitration (full/partial))</li><li><code>Iss-PComp</code> (Issuer Pre-Compliance)</li><li><code>Iss-Arb</code> (Issuer Arbitration)</li><li><code>Iss-Comp</code> (Issuer Compliance)</li><li><code>Acq-PArb</code> (Acquirer Pre-Arbitration (full/partial))</li><li><code>Acq-PComp</code> (Acquirer Pre-Compliance)</li><li><code>Acq-Arb</code> (Acquirer Arbitration)</li><li><code>Acq-Comp</code> (Acquirer Compliance)</li><li><code>Acq-DspDecline</code> (Acquirer Declines Dispute (full/partial))</li><li><code>Acq-ArbDspDecline</code> (Acquirer Declines Arbitration Dispute (full/partial))</li><li><code>Acq-PArbDecline</code> (Acquirer Declines Pre-Arbitration (full/partial))</li><li><code>Acq-PCompDecline</code> (Acquirer Declines Pre-Compliance (full/partial))</li><li><code>Iss-PArbDecline</code> (Issuer Declines Pre-Arbitration (full/partial))</li><li><code>Iss-PCompDecline</code> (Issuer Declines Pre-Compliance (full/partial))</li><li><code>Acq-MchLost</code> (Dispute case is lost, Liability on Acquirer)</li><li><code>Acq-MchWon</code> (Dispute case is won, Liability on Issuer)</li></ul>
   </li><li>For COMMUNICATION entryCategory:
     <ul><li><code>Acq-MsgToMch</code> (Acquirer sent a message to the Merchant)</li><li><code>Mch-MsgToAcq</code> (Merchant sent a message to the Acquirer)</li></ul>
   </li><li>For EVIDENCE entryCategory:
-    <ul><li><code>Acq-EvidenceReq</code> (Acquirer request evidence from Merchant)</li><li><code>Acq-EvidenceRej</code> (Acquirer reject the evidence submitted by the Merchant)</li><li><code>Mch-Evidence</code> (Merchant submitted evidence)</li><li><code>Mch-Accept</code> (Merchant accepted liability)</li></ul>
+    <ul><li><code>Acq-EvidenceReq</code> (Acquirer request evidence from Merchant)</li><li><code>Acq-EvidenceRej</code> (Acquirer reject the evidence submitted by the Merchant - reserved for future use)</li><li><code>Mch-Evidence</code> (Merchant submitted evidence)</li><li><code>Mch-Accept</code> (Merchant accepted liability)</li></ul>
   </li><li>For POSTING entryCategory:
     <ul><li><code>Acq-CreditAdj</code> (Acquirer credited the Merchant)</li><li><code>Acq-DebitAdj</code> (Acquirer debited the Merchant)</li></ul>
   </li></ul>
@@ -361,8 +361,13 @@ set of questions to be answered by the merchant in order to provide evidence for
   <a id="Worldline_Acquiring_Sdk_V1_Domain_DisputeEntry_ResponseDueDate_" data-uid="Worldline.Acquiring.Sdk.V1.Domain.DisputeEntry.ResponseDueDate*"></a>
   <h4 id="Worldline_Acquiring_Sdk_V1_Domain_DisputeEntry_ResponseDueDate" data-uid="Worldline.Acquiring.Sdk.V1.Domain.DisputeEntry.ResponseDueDate">ResponseDueDate</h4>
   <div class="markdown level1 summary"><p>The date when a response to the dispute is due.
-This field is typically relevant when the <code>disputeStatus</code> is &quot;EVIDENCE_REQUESTED&quot;, to indicate the deadline to respond
+This field is only relevant when the <code>disputeStatus</code> is &quot;EVIDENCE_REQUEST&quot;, to indicate the deadline to respond
 to the dispute.</p>
+<p></p>
+You can still respond after this date as long as the <code>disputeStatus</code> is "EVIDENCE_REQUEST", but the acquirer
+might not take your response into account. After this date, the acquirer continues without waiting for your
+response: it either accepts the dispute (<code>disputeStatus</code> "UNSUCCESSFUL_DEFENSE", category <code>LOST</code>) or continues
+the dispute (<code>disputeStatus</code> "REVIEW_BY_ISSUER", category <code>IN_PROGRESS</code>).
 </div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
@@ -483,7 +488,9 @@ public DateTime? ResponseDueDate { get; set; }</code></pre>
   </table>
   <a id="Worldline_Acquiring_Sdk_V1_Domain_DisputeEntry_UserId_" data-uid="Worldline.Acquiring.Sdk.V1.Domain.DisputeEntry.UserId*"></a>
   <h4 id="Worldline_Acquiring_Sdk_V1_Domain_DisputeEntry_UserId" data-uid="Worldline.Acquiring.Sdk.V1.Domain.DisputeEntry.UserId">UserId</h4>
-  <div class="markdown level1 summary"><p>The unique identifier of the user that triggered the dispute entry, if applicable.</p>
+  <div class="markdown level1 summary"><p>The user that created the dispute entry.
+For entries that the acquirer forwarded to you, this is <code>sys_acq</code>. For entries created through the API,
+this is the user ID that belongs to the authenticated API client.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>

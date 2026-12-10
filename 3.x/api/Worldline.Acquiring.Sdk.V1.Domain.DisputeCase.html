@@ -127,7 +127,7 @@
   <h4 id="Worldline_Acquiring_Sdk_V1_Domain_DisputeCase_DisputeDateTimeData" data-uid="Worldline.Acquiring.Sdk.V1.Domain.DisputeCase.DisputeDateTimeData">DisputeDateTimeData</h4>
   <div class="markdown level1 summary"><p>A set of date time fields related to the dispute case. Depending on the <code>disputeStatus</code> and
 <code>disputeStage</code> of the dispute, different date time fields are relevant. For example, when the
-<code>disputeStatus</code> is &quot;EVIDENCE_REQUESTED&quot;, the <code>responseDueDate</code> field indicates the deadline to respond
+<code>disputeStatus</code> is &quot;EVIDENCE_REQUEST&quot;, the <code>responseDueDate</code> field indicates the deadline to respond
 to the dispute.</p>
 <p></p>
 The <code>closedDateTime</code> field represents the date and time when the dispute was closed. This field is only
@@ -206,7 +206,7 @@ returned for closed disputes. Disputes that are open too long are automatically 
   <div class="markdown level1 summary"><p>The current stage in the lifecycle of the dispute.</p>
 <p></p>
 Possible values are:
-<ul><li>CREATED (The dispute case includes no dispute relevant information)</li><li>FRAUD (The dispute case is opened with a fraud report (Issuer cases only))</li><li>INQUIRY (Pre-dispute phase)</li><li>DISPUTE (The dispute case reached the dispute stage, which includes dispute and representment handling)</li><li>PRE_ARBITRATION (The dispute case is in the first stage of the case filing process, before escalation to arbitration)</li><li>ARBITRATION (The dispute case filing process escalated to the arbitration phase)</li><li>PRE_COMPLIANCE (The dispute case is in the first stage of the case filing process, before escalation to compliance)</li><li>COMPLIANCE (The dispute case filing process escalated to the compliance phase)</li></ul>
+<ul><li>CREATED (The dispute case includes no dispute relevant information)</li><li>FRAUD (The dispute case is opened with a fraud report (Issuer cases only)) - reserved for future use</li><li>INQUIRY (Pre-dispute phase)</li><li>DISPUTE (The dispute case reached the dispute stage, which includes dispute and representment handling)</li><li>PRE_ARBITRATION (The dispute case is in the first stage of the case filing process, before escalation to arbitration)</li><li>ARBITRATION (The dispute case filing process escalated to the arbitration phase)</li><li>PRE_COMPLIANCE (The dispute case is in the first stage of the case filing process, before escalation to compliance)</li><li>COMPLIANCE (The dispute case filing process escalated to the compliance phase)</li></ul>
 </div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
@@ -236,11 +236,11 @@ Possible values are:
 <ul><li>For <code>IN_PROGRESS</code> dispute status category:
     <ul><li>REVIEW_BY_ACQUIRER (Next action is on Acquirer side)</li><li>REVIEW_BY_ISSUER (Next action is on Issuer side)</li><li>REVIEW_BY_SCHEME (Next action is on Scheme side)</li></ul>
   </li><li>For <code>NEEDS_RESPONSE</code> dispute status category:
-    <ul><li>EVIDENCE_REQUESTED (Acquirer request evidence from merchant)</li></ul>
+    <ul><li>EVIDENCE_REQUEST (Acquirer request evidence from merchant)</li></ul>
   </li><li>For <code>WON</code> dispute status category:
-    <ul><li>ISSUER_WITHDRAWN (Issuer withdraw the dispute and accept liability)</li><li>SUCCESSFUL_DEFENSE (Acquirer dispute defense was successful)</li><li>SCHEME_RULING (Dispute is escalated and scheme ruled in favor of Merchant)</li></ul>
+    <ul><li>SUCCESSFUL_DEFENSE (Acquirer dispute defense was successful, or Issuer accepted liability, or Issuer did not respond in time to the Acquirer's last response)</li><li>SCHEME_RULING (Dispute is escalated and scheme ruled in favor of Acquirer)</li></ul>
   </li><li>For <code>LOST</code> dispute status category:
-    <ul><li>UNSUCCESSFUL_DEFENSE (Acquirer dispute defense was not successful)</li><li>UNANSWERED_EXPIRED (Dispute respond time expired, no further defense is possible)</li><li>ACCEPTED (Acquirer accepted liability)</li><li>SCHEME_RULING (Dispute is escalated and scheme ruled in favor of Issuer)</li></ul>
+    <ul><li>UNSUCCESSFUL_DEFENSE (Acquirer dispute defense was not successful, or Acquirer accepted liability)</li><li>SCHEME_RULING (Dispute is escalated and scheme ruled in favor of Issuer)</li></ul>
   </li><li>For <code>CANCELLED</code> dispute status category:
     <ul><li>DISPUTE_CANCELLED (Issuer withdrew the dispute)</li></ul>
   </li></ul>
@@ -270,7 +270,7 @@ Possible values are:
   <div class="markdown level1 summary"><p>The category of the current status of the dispute.</p>
 <p></p>
 Possible values are:
-<ul><li>IN_PROGRESS (Dispute process is ongoing and has no final decision. The merchant currently waits for further status updates.)</li><li>NEEDS_RESPONSE (The merchant is contacted to provide supporting evidence documents before a deadline)</li><li>WON (Dispute case has been won)</li><li>LOST (Dispute case has been lost)</li><li>CANCELLED (Dispute has been withdrawn)</li></ul>
+<ul><li>IN_PROGRESS (Dispute process is ongoing and has no final decision. The merchant waits for further status updates.)</li><li>NEEDS_RESPONSE (The merchant is contacted to provide supporting evidence documents before a deadline)</li><li>WON (Dispute case has been won)</li><li>LOST (Dispute case has been lost)</li><li>CANCELLED (Dispute has been withdrawn)</li></ul>
 </div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
@@ -319,7 +319,7 @@ of being resolved, while a closed dispute is a dispute that has been resolved.</
   </table>
   <a id="Worldline_Acquiring_Sdk_V1_Domain_DisputeCase_MerchantBalanceAmount_" data-uid="Worldline.Acquiring.Sdk.V1.Domain.DisputeCase.MerchantBalanceAmount*"></a>
   <h4 id="Worldline_Acquiring_Sdk_V1_Domain_DisputeCase_MerchantBalanceAmount" data-uid="Worldline.Acquiring.Sdk.V1.Domain.DisputeCase.MerchantBalanceAmount">MerchantBalanceAmount</h4>
-  <div class="markdown level1 summary"><p>Amount with an indicator whether it's a debit or credit amount.</p>
+  <div class="markdown level1 summary"><p>Net amount debited from or credited to the merchant for this dispute so far. Updated separately from the dispute status, so it can lag or differ from the outcome.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>

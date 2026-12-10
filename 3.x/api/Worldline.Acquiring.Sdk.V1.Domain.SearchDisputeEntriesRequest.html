@@ -244,11 +244,11 @@
   </table>
   <a id="Worldline_Acquiring_Sdk_V1_Domain_SearchDisputeEntriesRequest_IncludeDisputeSummary_" data-uid="Worldline.Acquiring.Sdk.V1.Domain.SearchDisputeEntriesRequest.IncludeDisputeSummary*"></a>
   <h4 id="Worldline_Acquiring_Sdk_V1_Domain_SearchDisputeEntriesRequest_IncludeDisputeSummary" data-uid="Worldline.Acquiring.Sdk.V1.Domain.SearchDisputeEntriesRequest.IncludeDisputeSummary">IncludeDisputeSummary</h4>
-  <div class="markdown level1 summary"><p>If true, the summary of the dispute case will be included in the response for dispute entries search.
-The dispute case summary includes key information about the dispute case such as the current status,
-the reason for the dispute and the amount of the disputed transaction. This can be useful to provide context
-about the dispute case when searching for specific dispute entries.<br>
-False by default.</p>
+  <div class="markdown level1 summary"><p>If true, each dispute entry in the response includes a <code>disputeSummary</code> object with key information about its dispute
+case:</p>
+<ul><li>the acquirer dispute reference,</li><li>the unified category and reason,</li><li>the scheme reason and its description,</li><li>a summary of the original transaction, and</li><li>the merchant data.
+The summary doesn't include the status or the amounts of the dispute. To get them, retrieve the dispute.
+False by default.</li></ul>
 </div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
@@ -304,9 +304,10 @@ also match the other provided search criteria, if any).
   <div class="markdown level1 summary"><p>Pagination details for paginated responses.</p>
 <p></p>
 First request: Omit <code>searchId</code>, set <code>fromIndex</code>=0, <code>pageSize</code>=20
-Subsequent requests: Use <code>searchId</code> from previous response to maintain query context.
+Subsequent requests: Use <code>searchId</code> from previous response to maintain query context, and set <code>fromIndex</code> to the
+previous <code>lastIndex</code> + 1.
 <p></p>
-Note: <code>searchId</code> expires after 24 hours. If you should perform your original search request again.
+Note: <code>searchId</code> expires after 24 hours. After that, perform your original search request again, without <code>searchId</code>.
 </div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>

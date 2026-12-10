@@ -408,9 +408,10 @@ also match the other provided search criteria, if any).
   <div class="markdown level1 summary"><p>Pagination details for paginated responses.</p>
 <p></p>
 First request: Omit <code>searchId</code>, set <code>fromIndex</code>=0, <code>pageSize</code>=20
-Subsequent requests: Use <code>searchId</code> from previous response to maintain query context.
+Subsequent requests: Use <code>searchId</code> from previous response to maintain query context, and set <code>fromIndex</code> to the
+previous <code>lastIndex</code> + 1.
 <p></p>
-Note: <code>searchId</code> expires after 24 hours. If you should perform your original search request again.
+Note: <code>searchId</code> expires after 24 hours. After that, perform your original search request again, without <code>searchId</code>.
 </div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>

@@ -6063,6 +6063,19 @@ references:
   isSpec: "True"
   fullName: Worldline.Acquiring.Sdk.V1.Domain.ApiActionResponseForRefund.AdditionalResponseData
   nameWithType: ApiActionResponseForRefund.AdditionalResponseData
+- uid: Worldline.Acquiring.Sdk.V1.Domain.ApiActionResponseForRefund.AuthorizationCode
+  name: AuthorizationCode
+  href: api/Worldline.Acquiring.Sdk.V1.Domain.ApiActionResponseForRefund.html#Worldline_Acquiring_Sdk_V1_Domain_ApiActionResponseForRefund_AuthorizationCode
+  commentId: P:Worldline.Acquiring.Sdk.V1.Domain.ApiActionResponseForRefund.AuthorizationCode
+  fullName: Worldline.Acquiring.Sdk.V1.Domain.ApiActionResponseForRefund.AuthorizationCode
+  nameWithType: ApiActionResponseForRefund.AuthorizationCode
+- uid: Worldline.Acquiring.Sdk.V1.Domain.ApiActionResponseForRefund.AuthorizationCode*
+  name: AuthorizationCode
+  href: api/Worldline.Acquiring.Sdk.V1.Domain.ApiActionResponseForRefund.html#Worldline_Acquiring_Sdk_V1_Domain_ApiActionResponseForRefund_AuthorizationCode_
+  commentId: Overload:Worldline.Acquiring.Sdk.V1.Domain.ApiActionResponseForRefund.AuthorizationCode
+  isSpec: "True"
+  fullName: Worldline.Acquiring.Sdk.V1.Domain.ApiActionResponseForRefund.AuthorizationCode
+  nameWithType: ApiActionResponseForRefund.AuthorizationCode
 - uid: Worldline.Acquiring.Sdk.V1.Domain.ApiActionResponseForRefund.OperationId
   name: OperationId
   href: api/Worldline.Acquiring.Sdk.V1.Domain.ApiActionResponseForRefund.html#Worldline_Acquiring_Sdk_V1_Domain_ApiActionResponseForRefund_OperationId
