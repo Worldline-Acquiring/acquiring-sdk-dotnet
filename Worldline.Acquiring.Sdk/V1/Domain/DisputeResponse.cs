@@ -21,10 +21,9 @@ namespace Worldline.Acquiring.Sdk.V1.Domain
         /// <c>unifiedCategory</c> is a high level category of the dispute reason, that we use to group similar
         /// <c>unifiedReason</c> values together.
         /// <p />
-        /// The <c>disputeStatus</c> field represents the current status of the dispute. The possible values
-        /// for this field are specific to each card scheme, but we also provide a <c>disputeStatusCategory</c>
-        /// field that groups the different <c>disputeStatus</c> values into a few high level categories that
-        /// are consistent across all schemes. This allows you to easily filter disputes based on the
+        /// The <c>disputeStatus</c> field represents the current status of the dispute. We also provide a
+        /// <c>disputeStatusCategory</c> field that groups the different <c>disputeStatus</c> values into a few high
+        /// level categories. This allows you to easily filter disputes based on the
         /// <c>disputeStatusCategory</c>, while still having the <c>disputeStatus</c> available for reference.
         /// <p />
         /// The <c>disputeStage</c> field represents the current stage of the dispute in the dispute lifecycle.
@@ -32,12 +31,13 @@ namespace Worldline.Acquiring.Sdk.V1.Domain
         /// its lifecycle, such as &quot;DISPUTE&quot;, &quot;PRE_ARBITRATION&quot;, &quot;ARBITRATION&quot;, etc.
         /// <p />
         /// The <c>originalDisputeAmount</c> object represents the original amount of the dispute when it was first
-        /// created. This amount can change during the lifecycle of the dispute, for example if the cardholder
-        /// disputes only part of the original transaction amount, or if there are fees applied to the dispute.
-        /// The <c>merchantBalanceAmount</c> field represents the current amount that's charged to or credited
-        /// back to the merchant for this dispute. This amount can be different from the <c>originalDisputeAmount</c>
-        /// due to partial disputes, fees, or if the dispute was challenged by the merchant and is currently
-        /// being reviewed by the card scheme.
+        /// created. This amount doesn't change during the lifecycle of the dispute, also not when only part of it is defended.
+        /// The <c>merchantBalanceAmount</c> object shows the net amount debited from or credited to the
+        /// merchant for this dispute so far, with <c>debitCreditIndicator</c> giving the direction. Debits
+        /// and credits are handled separately from the dispute flow: they can happen at any point in
+        /// the lifecycle, more than once, for part of the amount, or not at all. Changes can take up to
+        /// 24 hours to appear. Don't use this amount to work out the dispute's status or outcome; use
+        /// <c>disputeStatus</c> and <c>disputeStatusCategory</c> for that.
         /// <p />
         /// The <c>disputeReferences</c> object contains a set of references related to the dispute, such as the
         /// acquirer dispute reference and the scheme dispute reference. These references can be used when
@@ -45,7 +45,7 @@ namespace Worldline.Acquiring.Sdk.V1.Domain
         /// <p />
         /// The <c>DisputeDateTimeData</c> object contains a set of date time fields related to the
         /// dispute, such as the opened date, response due date, closed date, etc. These fields can provide more
-        /// context on the timeline of the dispute. When the <c>disputeStatus</c> is &quot;EVIDENCE_REQUESTED&quot;, the
+        /// context on the timeline of the dispute. When the <c>disputeStatus</c> is &quot;EVIDENCE_REQUEST&quot;, the
         /// <c>responseDueDate</c> field indicates the deadline to respond to the dispute.
         /// <p />
         /// The <c>originalTransactionData</c> object contains data related to the original transaction that led to the
@@ -61,7 +61,7 @@ namespace Worldline.Acquiring.Sdk.V1.Domain
         /// parameter to <c>true</c> when retrieving the dispute details. Each entry in the history represents a step
         /// in the lifecycle of the dispute, such as when the dispute was opened, when evidence was requested by the
         /// acquirer, when evidence was provided by the merchant, when a credit adjustment was made by the acquirer,
-        /// etc. The history is ordered from the oldest entry to the most recent one.
+        /// etc. The entries are sorted on <c>entryDateTime</c>, newest first.
         /// </summary>
         public DisputeCaseWithEntries Dispute { get; set; }
 

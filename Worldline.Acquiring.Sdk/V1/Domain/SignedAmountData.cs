@@ -18,11 +18,11 @@ namespace Worldline.Acquiring.Sdk.V1.Domain
         public string CurrencyCode { get; set; }
 
         /// <summary>
-        /// Indicates whether the dispute is for a debit or credit transaction.<br />
+        /// Indicates whether the amount is debited from or credited to the merchant. Always returned.
         /// Possible values are:
         /// <list type="bullet">
-        ///   <item><description>DEBIT (The merchant receives funds)</description></item>
-        ///   <item><description>CREDIT (The merchant loses funds)</description></item>
+        ///   <item><description>DEBIT (The merchant is debited)</description></item>
+        ///   <item><description>CREDIT (The merchant is credited)</description></item>
         /// </list>
         /// </summary>
         public string DebitCreditIndicator { get; set; }

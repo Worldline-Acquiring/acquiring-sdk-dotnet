@@ -6,12 +6,12 @@ namespace Worldline.Acquiring.Sdk.V1.Domain
     public class PaginationRequest
     {
         /// <summary>
-        /// The index of the first item in the current page of search results.
+        /// The index of the first item in the current page of search results. The index starts at 0, so the first item has index 0.
         /// </summary>
         public int? FromIndex { get; set; }
 
         /// <summary>
-        /// The number of items to be included in a page of search results.
+        /// The number of items to be included in a page of search results. The minimum is 1 and the maximum is 500.
         /// </summary>
         public int? PageSize { get; set; }
 

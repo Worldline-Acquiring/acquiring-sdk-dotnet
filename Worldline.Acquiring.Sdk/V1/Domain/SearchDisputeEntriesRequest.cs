@@ -29,11 +29,17 @@ namespace Worldline.Acquiring.Sdk.V1.Domain
         public IList<string> EntryTypes { get; set; }
 
         /// <summary>
-        /// If true, the summary of the dispute case will be included in the response for dispute entries search.
-        /// The dispute case summary includes key information about the dispute case such as the current status,
-        /// the reason for the dispute and the amount of the disputed transaction. This can be useful to provide context
-        /// about the dispute case when searching for specific dispute entries.<br />
-        /// False by default.
+        /// If true, each dispute entry in the response includes a <c>disputeSummary</c> object with key information about its dispute
+        /// case:
+        /// <list type="bullet">
+        ///   <item><description>the acquirer dispute reference,</description></item>
+        ///   <item><description>the unified category and reason,</description></item>
+        ///   <item><description>the scheme reason and its description,</description></item>
+        ///   <item><description>a summary of the original transaction, and</description></item>
+        ///   <item><description>the merchant data.
+        /// The summary doesn't include the status or the amounts of the dispute. To get them, retrieve the dispute.
+        /// False by default.</description></item>
+        /// </list>
         /// </summary>
         public bool? IncludeDisputeSummary { get; set; }
 
@@ -55,9 +61,10 @@ namespace Worldline.Acquiring.Sdk.V1.Domain
         /// Pagination details for paginated responses.
         /// <p />
         /// First request: Omit <c>searchId</c>, set <c>fromIndex</c>=0, <c>pageSize</c>=20
-        /// Subsequent requests: Use <c>searchId</c> from previous response to maintain query context.
+        /// Subsequent requests: Use <c>searchId</c> from previous response to maintain query context, and set <c>fromIndex</c> to the
+        /// previous <c>lastIndex</c> + 1.
         /// <p />
-        /// Note: <c>searchId</c> expires after 24 hours. If you should perform your original search request again.
+        /// Note: <c>searchId</c> expires after 24 hours. After that, perform your original search request again, without <c>searchId</c>.
         /// </summary>
         public PaginationRequest Pagination { get; set; }
 

@@ -8,7 +8,7 @@ namespace Worldline.Acquiring.Sdk.V1.Domain
         /// <summary>
         /// A set of date time fields related to the dispute case. Depending on the <c>disputeStatus</c> and
         /// <c>disputeStage</c> of the dispute, different date time fields are relevant. For example, when the
-        /// <c>disputeStatus</c> is &quot;EVIDENCE_REQUESTED&quot;, the <c>responseDueDate</c> field indicates the deadline to respond
+        /// <c>disputeStatus</c> is &quot;EVIDENCE_REQUEST&quot;, the <c>responseDueDate</c> field indicates the deadline to respond
         /// to the dispute.
         /// <p />
         /// The <c>closedDateTime</c> field represents the date and time when the dispute was closed. This field is only
@@ -32,7 +32,7 @@ namespace Worldline.Acquiring.Sdk.V1.Domain
         /// Possible values are:
         /// <list type="bullet">
         ///   <item><description>CREATED (The dispute case includes no dispute relevant information)</description></item>
-        ///   <item><description>FRAUD (The dispute case is opened with a fraud report (Issuer cases only))</description></item>
+        ///   <item><description>FRAUD (The dispute case is opened with a fraud report (Issuer cases only)) - reserved for future use</description></item>
         ///   <item><description>INQUIRY (Pre-dispute phase)</description></item>
         ///   <item><description>DISPUTE (The dispute case reached the dispute stage, which includes dispute and representment handling)</description></item>
         ///   <item><description>PRE_ARBITRATION (The dispute case is in the first stage of the case filing process, before escalation to arbitration)</description></item>
@@ -57,21 +57,18 @@ namespace Worldline.Acquiring.Sdk.V1.Domain
         ///   </description></item>
         ///   <item><description>For <c>NEEDS_RESPONSE</c> dispute status category:
         ///     <list type="bullet">
-        ///       <item><description>EVIDENCE_REQUESTED (Acquirer request evidence from merchant)</description></item>
+        ///       <item><description>EVIDENCE_REQUEST (Acquirer request evidence from merchant)</description></item>
         ///     </list>
         ///   </description></item>
         ///   <item><description>For <c>WON</c> dispute status category:
         ///     <list type="bullet">
-        ///       <item><description>ISSUER_WITHDRAWN (Issuer withdraw the dispute and accept liability)</description></item>
-        ///       <item><description>SUCCESSFUL_DEFENSE (Acquirer dispute defense was successful)</description></item>
-        ///       <item><description>SCHEME_RULING (Dispute is escalated and scheme ruled in favor of Merchant)</description></item>
+        ///       <item><description>SUCCESSFUL_DEFENSE (Acquirer dispute defense was successful, or Issuer accepted liability, or Issuer did not respond in time to the Acquirer's last response)</description></item>
+        ///       <item><description>SCHEME_RULING (Dispute is escalated and scheme ruled in favor of Acquirer)</description></item>
         ///     </list>
         ///   </description></item>
         ///   <item><description>For <c>LOST</c> dispute status category:
         ///     <list type="bullet">
-        ///       <item><description>UNSUCCESSFUL_DEFENSE (Acquirer dispute defense was not successful)</description></item>
-        ///       <item><description>UNANSWERED_EXPIRED (Dispute respond time expired, no further defense is possible)</description></item>
-        ///       <item><description>ACCEPTED (Acquirer accepted liability)</description></item>
+        ///       <item><description>UNSUCCESSFUL_DEFENSE (Acquirer dispute defense was not successful, or Acquirer accepted liability)</description></item>
         ///       <item><description>SCHEME_RULING (Dispute is escalated and scheme ruled in favor of Issuer)</description></item>
         ///     </list>
         ///   </description></item>
@@ -89,7 +86,7 @@ namespace Worldline.Acquiring.Sdk.V1.Domain
         /// <p />
         /// Possible values are:
         /// <list type="bullet">
-        ///   <item><description>IN_PROGRESS (Dispute process is ongoing and has no final decision. The merchant currently waits for further status updates.)</description></item>
+        ///   <item><description>IN_PROGRESS (Dispute process is ongoing and has no final decision. The merchant waits for further status updates.)</description></item>
         ///   <item><description>NEEDS_RESPONSE (The merchant is contacted to provide supporting evidence documents before a deadline)</description></item>
         ///   <item><description>WON (Dispute case has been won)</description></item>
         ///   <item><description>LOST (Dispute case has been lost)</description></item>
@@ -105,7 +102,7 @@ namespace Worldline.Acquiring.Sdk.V1.Domain
         public bool? IsOpen { get; set; }
 
         /// <summary>
-        /// Amount with an indicator whether it's a debit or credit amount.
+        /// Net amount debited from or credited to the merchant for this dispute so far. Updated separately from the dispute status, so it can lag or differ from the outcome.
         /// </summary>
         public SignedAmountData MerchantBalanceAmount { get; set; }
 

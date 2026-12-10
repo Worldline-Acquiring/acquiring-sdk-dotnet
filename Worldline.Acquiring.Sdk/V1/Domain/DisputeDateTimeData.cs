@@ -11,7 +11,8 @@ namespace Worldline.Acquiring.Sdk.V1.Domain
     {
         /// <summary>
         /// The date and time when the dispute was closed, in ISO 8601 format, but without the timezone designator.
-        /// Only present if the dispute is closed.
+        /// Only present if the dispute is closed. If a closed dispute is reopened, this field is removed;
+        /// <c>openedDateTime</c> keeps its original value.
         /// </summary>
         public string ClosedDateTime { get; set; }
 
@@ -29,8 +30,13 @@ namespace Worldline.Acquiring.Sdk.V1.Domain
 
         /// <summary>
         /// The date when a response to the dispute is due.
-        /// This field is typically relevant when the <c>disputeStatus</c> is &quot;EVIDENCE_REQUESTED&quot;, to indicate the deadline to respond
+        /// This field is only relevant when the <c>disputeStatus</c> is &quot;EVIDENCE_REQUEST&quot;, to indicate the deadline to respond
         /// to the dispute.
+        /// <p />
+        /// You can still respond after this date as long as the <c>disputeStatus</c> is &quot;EVIDENCE_REQUEST&quot;, but the acquirer
+        /// might not take your response into account. After this date, the acquirer continues without waiting for your
+        /// response: it either accepts the dispute (<c>disputeStatus</c> &quot;UNSUCCESSFUL_DEFENSE&quot;, category <c>LOST</c>) or continues
+        /// the dispute (<c>disputeStatus</c> &quot;REVIEW_BY_ISSUER&quot;, category <c>IN_PROGRESS</c>).
         /// </summary>
         [JsonConverter(typeof(DateOnlyConverter))]
         public DateTime? ResponseDueDate { get; set; }

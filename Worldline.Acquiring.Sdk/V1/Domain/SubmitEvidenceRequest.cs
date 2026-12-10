@@ -23,14 +23,18 @@ namespace Worldline.Acquiring.Sdk.V1.Domain
         public bool? IncludeEntries { get; set; }
 
         /// <summary>
-        /// Optional: Challenge only a partial amount of the dispute. By providing this value, you accept
-        /// automatic liability for the remaining disputed amount.
+        /// Optional: Challenge only a partial amount of the dispute. By providing this value, you instruct the acquirer to continue the
+        /// dispute only in respect of the partial amount and accept liability for the remaining disputed amount. The final decision
+        /// rests with the acquirer, who will, however, generally comply with such instructions.
         /// <p />
         /// Rules:
         /// <list type="bullet">
         ///   <item><description>Must be greater than 0</description></item>
         ///   <item><description>Must not exceed <c>originalDisputeAmount</c></description></item>
         ///   <item><description>All submitted evidence will be applied only to defending this partial amount</description></item>
+        ///   <item><description>Can be provided in a different currency than the <c>originalDisputeAmount</c> if needed. We will convert it to the dispute currency.
+        /// Note that exchange rate differences may apply and we advise you to always use the same currency as the <c>originalDisputeAmount</c>
+        /// to avoid unexpected discrepancies.</description></item>
         /// </list>
         /// <p />
         /// Example: If dispute is EUR 100 and <c>partialAmount</c> is EUR 30, you're defending EUR 30 and accepting

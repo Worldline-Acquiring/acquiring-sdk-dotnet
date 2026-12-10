@@ -83,9 +83,10 @@ namespace Worldline.Acquiring.Sdk.V1.Domain
         /// Pagination details for paginated responses.
         /// <p />
         /// First request: Omit <c>searchId</c>, set <c>fromIndex</c>=0, <c>pageSize</c>=20
-        /// Subsequent requests: Use <c>searchId</c> from previous response to maintain query context.
+        /// Subsequent requests: Use <c>searchId</c> from previous response to maintain query context, and set <c>fromIndex</c> to the
+        /// previous <c>lastIndex</c> + 1.
         /// <p />
-        /// Note: <c>searchId</c> expires after 24 hours. If you should perform your original search request again.
+        /// Note: <c>searchId</c> expires after 24 hours. After that, perform your original search request again, without <c>searchId</c>.
         /// </summary>
         public PaginationRequest Pagination { get; set; }
 

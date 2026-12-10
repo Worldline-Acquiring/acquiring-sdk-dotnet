@@ -6,7 +6,8 @@ namespace Worldline.Acquiring.Sdk.V1.Domain
     public class PaginationResponse
     {
         /// <summary>
-        /// The index of the last item in the current page of search results.
+        /// The index of the last item in the current page of search results. The index starts at 0.
+        /// For example, the first page with <c>fromIndex</c> 0 and <c>pageSize</c> 20 has <c>lastIndex</c> 19.
         /// </summary>
         public int? LastIndex { get; set; }
 
@@ -17,7 +18,8 @@ namespace Worldline.Acquiring.Sdk.V1.Domain
         public string SearchId { get; set; }
 
         /// <summary>
-        /// The total number of items matching the search criteria.
+        /// The total number of items matching the search criteria, up to 5,000.
+        /// If the value is 5,000, more items may match your search criteria. Narrow your search criteria to get fewer results.
         /// </summary>
         public int? TotalCount { get; set; }
     }

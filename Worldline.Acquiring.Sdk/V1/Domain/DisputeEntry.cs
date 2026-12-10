@@ -58,7 +58,7 @@ namespace Worldline.Acquiring.Sdk.V1.Domain
         ///       <item><description><c>Iss-PArb</c> (Issuer Pre-Arbitration (full/partial))</description></item>
         ///       <item><description><c>Iss-PComp</c> (Issuer Pre-Compliance)</description></item>
         ///       <item><description><c>Iss-Arb</c> (Issuer Arbitration)</description></item>
-        ///       <item><description>'Iss-Comp' (Issuer Compliance)</description></item>
+        ///       <item><description><c>Iss-Comp</c> (Issuer Compliance)</description></item>
         ///       <item><description><c>Acq-PArb</c> (Acquirer Pre-Arbitration (full/partial))</description></item>
         ///       <item><description><c>Acq-PComp</c> (Acquirer Pre-Compliance)</description></item>
         ///       <item><description><c>Acq-Arb</c> (Acquirer Arbitration)</description></item>
@@ -82,7 +82,7 @@ namespace Worldline.Acquiring.Sdk.V1.Domain
         ///   <item><description>For EVIDENCE entryCategory:
         ///     <list type="bullet">
         ///       <item><description><c>Acq-EvidenceReq</c> (Acquirer request evidence from Merchant)</description></item>
-        ///       <item><description><c>Acq-EvidenceRej</c> (Acquirer reject the evidence submitted by the Merchant)</description></item>
+        ///       <item><description><c>Acq-EvidenceRej</c> (Acquirer reject the evidence submitted by the Merchant - reserved for future use)</description></item>
         ///       <item><description><c>Mch-Evidence</c> (Merchant submitted evidence)</description></item>
         ///       <item><description><c>Mch-Accept</c> (Merchant accepted liability)</description></item>
         ///     </list>
@@ -117,8 +117,13 @@ namespace Worldline.Acquiring.Sdk.V1.Domain
 
         /// <summary>
         /// The date when a response to the dispute is due.
-        /// This field is typically relevant when the <c>disputeStatus</c> is &quot;EVIDENCE_REQUESTED&quot;, to indicate the deadline to respond
+        /// This field is only relevant when the <c>disputeStatus</c> is &quot;EVIDENCE_REQUEST&quot;, to indicate the deadline to respond
         /// to the dispute.
+        /// <p />
+        /// You can still respond after this date as long as the <c>disputeStatus</c> is &quot;EVIDENCE_REQUEST&quot;, but the acquirer
+        /// might not take your response into account. After this date, the acquirer continues without waiting for your
+        /// response: it either accepts the dispute (<c>disputeStatus</c> &quot;UNSUCCESSFUL_DEFENSE&quot;, category <c>LOST</c>) or continues
+        /// the dispute (<c>disputeStatus</c> &quot;REVIEW_BY_ISSUER&quot;, category <c>IN_PROGRESS</c>).
         /// </summary>
         [JsonConverter(typeof(DateOnlyConverter))]
         public DateTime? ResponseDueDate { get; set; }
@@ -144,7 +149,9 @@ namespace Worldline.Acquiring.Sdk.V1.Domain
         public AmountData TransactionAmount { get; set; }
 
         /// <summary>
-        /// The unique identifier of the user that triggered the dispute entry, if applicable.
+        /// The user that created the dispute entry.
+        /// For entries that the acquirer forwarded to you, this is <c>sys_acq</c>. For entries created through the API,
+        /// this is the user ID that belongs to the authenticated API client.
         /// </summary>
         public string UserId { get; set; }
     }

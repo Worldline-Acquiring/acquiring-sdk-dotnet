@@ -3,8 +3,8 @@
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
     <RootNamespace>Worldline.Acquiring.Sdk</RootNamespace>
-    <AssemblyVersion>3.2.0</AssemblyVersion>
-    <Version>3.2.0</Version>
+    <AssemblyVersion>3.3.0</AssemblyVersion>
+    <Version>3.3.0</Version>
     <GeneratePackageOnBuild>false</GeneratePackageOnBuild>
     <Company>Worldline</Company>
     <Product>Worldline Acquiring .NET SDK unit tests</Product>
