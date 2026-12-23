@@ -25,21 +25,20 @@ namespace Worldline.Acquiring.Sdk.Logging
             if (propertyNames.Count == 0)
             {
                 // no matches possible
-                return new Regex("$^");
+                return new Regex("$^", RegexOptions.None, TimeSpan.FromSeconds(1));
             }
 
             using (var iterator = propertyNames.GetEnumerator())
             {
                 /*
-                 * Regex to create: (["'])(X|Y|Z)\1\s*:\s*(?:(["'])(.*?)(?<!\\)\3|([^"'\s\[\{][\S-[,]]*))
+                 * Regex to create: (["'])(X|Y|Z)\1\s*:\s*(?:(["'])((?:\\.|(?!\3)[^\\])*)\3|([^"'\s\[\{][^\s,\]\}]*))
                  * Groups:
                  * 1: opening " or ' for the property name
                  * 2: property name
                  * 3: opening " or ' for the value
                  * 4: quoted value
                  * 5: non-quoted-value
-                 * The negative lookbehind is to allow escaped quotes to be part of the value.
-                 * What this does not allow currently is having values end with a \ (which would be escaped to \\).
+                 * The \\. alternative is to allow escaped characters, including quotes and backslashes, to be part of the value.
                  */
 
                 var regexStringBuilder = new StringBuilder();
@@ -54,9 +53,9 @@ namespace Worldline.Acquiring.Sdk.Logging
                     regexStringBuilder.Append('|').Append(Regex.Escape(iterator.Current));
                 }
 
-                regexStringBuilder.Append(")\\1\\s*:\\s*(?:([\"'])(.*?)(?<!\\\\)\\3|([^\"'\\s\\[\\{][\\S-[,]]*))");
+                regexStringBuilder.Append(")\\1\\s*:\\s*(?:([\"'])((?:\\\\.|(?!\\3)[^\\\\])*)\\3|([^\"'\\s\\[\\{][^\\s,\\]\\}]*))");
 
-                return new Regex(regexStringBuilder.ToString(), RegexOptions.Multiline);
+                return new Regex(regexStringBuilder.ToString(), RegexOptions.Multiline, TimeSpan.FromSeconds(1));
             }
         }
 
@@ -81,7 +80,8 @@ namespace Worldline.Acquiring.Sdk.Logging
             {
                 var propertyName = matcher.Groups[2].Value;
                 var valueGroup = matcher.Groups[4];
-                if (!valueGroup.Success)
+                var quoted = valueGroup.Success;
+                if (!quoted)
                 {
                     valueGroup = matcher.Groups[5];
                 }
@@ -89,7 +89,11 @@ namespace Worldline.Acquiring.Sdk.Logging
                 var valueStart = valueGroup.Index;
                 var valueEnd = valueGroup.Index + valueGroup.Length;
 
-                var obfuscatedValue = ObfuscateValue(propertyName, value);
+                var obfuscatedValue = !quoted && value == "null" ? value : ObfuscateValue(propertyName, value);
+                if (!quoted && obfuscatedValue != value)
+                {
+                    obfuscatedValue = "\"" + obfuscatedValue + "\"";
+                }
 
                 sb.Append(body, index, valueStart - index);
                 sb.Append(obfuscatedValue);
@@ -116,12 +120,27 @@ namespace Worldline.Acquiring.Sdk.Logging
                     .ObfuscateAllButLast(4, "cardNumber")
                     .ObfuscateAll("cardSecurityCode")
                     .ObfuscateAll("city")
-                    .ObfuscateAllButFirst(4,"cryptogram")
-                    .ObfuscateAllButLast(4,"expiryDate")
+                    .ObfuscateAll("countrySubdivisionCode")
+                    .ObfuscateAllButFirst(4, "cryptogram")
+                    .ObfuscateAll("customerServiceEmail")
+                    .ObfuscateAll("customerServicePhoneNumber")
+                    .ObfuscateWithFixedLength(8, "encryptedPinBlock")
+                    .ObfuscateAllButLast(4, "expiryDate")
+                    .ObfuscateWithFixedLength(8, "keySerialNumber")
+                    .ObfuscateAll("latitude")
+                    .ObfuscateAll("longitude")
+                    .ObfuscateAll("merchantCity")
+                    .ObfuscateAll("merchantName")
                     .ObfuscateAll("name")
                     .ObfuscateAllButFirst(6, "paymentAccountReference")
                     .ObfuscateAll("postalCode")
-                    .ObfuscateAll("stateCode");
+                    .ObfuscateWithFixedLength(8, "randomValue")
+                    .ObfuscateAll("retailerName")
+                    .ObfuscateAll("stateCode")
+                    .ObfuscateAll("taxId")
+                    .ObfuscateWithFixedLength(8, "track2Data")
+                    .ObfuscateAll("value")
+                    .ObfuscateWithFixedLength(8, "zonePinKeyId");
         }
 
         /// <summary>

@@ -65,7 +65,7 @@ namespace Worldline.Acquiring.Sdk.Logging
     }
 }";
         private const string NoObjectObfuscationObfuscated = @"{
-    ""name"" : ****,
+    ""name"" : ""****"",
     ""name"" : {
     }
 }";

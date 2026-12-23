@@ -38,9 +38,9 @@ namespace Worldline.Acquiring.Sdk.Logging
             {
                 return RepeatMask(valueLength);
             }
-            if (valueLength < _keepStartCount || valueLength < _keepEndCount)
+            if (valueLength <= _keepStartCount || valueLength <= _keepEndCount)
             {
-                return value;
+                return RepeatMask(valueLength);
             }
             var chars = value.ToCharArray();
             for (var i = _keepStartCount; i < valueLength - _keepEndCount; i++)
@@ -67,7 +67,7 @@ namespace Worldline.Acquiring.Sdk.Logging
         private string RepeatMask(int count)
         {
             var chars = new char[count];
-            for (var i = _keepStartCount; i < chars.Length; i++)
+            for (var i = 0; i < chars.Length; i++)
             {
                 chars[i] = _maskCharacter;
             }
